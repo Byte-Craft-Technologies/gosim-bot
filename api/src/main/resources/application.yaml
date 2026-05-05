@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: gosim-bot-api
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gosim_bot_db
+    username: postgres
+    password: postgres
+  flyway:
+    enabled: true
+    default-schema: public
+    schemas: public
+    validate-on-migrate: true
+    out-of-order: false
+    locations: classpath:db/migration
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      chat:
+        options:
+          model: gpt-4o
+      embedding:
+        options:
+          model: text-embedding-ada-002
+
+server:
+  port: 8081
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  chunking:
+    size: 800
+    overlap: 200
+  default-bot-id: 00000000-0000-0000-0000-000000000001
+
+logging:
+  level:
+    fr.gosim: DEBUG

@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Backend
+api/target/
+api/*.iml
+api/.idea/
+
+# Frontend
+admin/node_modules/
+admin/dist/
+admin/.env
+
+# Env files with secrets
+*.env.local
+
+api/.env
